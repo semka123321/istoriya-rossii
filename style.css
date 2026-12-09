@@ -162,3 +162,70 @@ button,input{font:inherit}
 @media(max-width:360px){
  .detail-tab{font-size:9px;padding:11px 2px}
 }
+
+/* Расширенные страницы правителей */
+.topbar{display:flex;align-items:center;gap:14px;padding:22px 5%;border-bottom:1px solid #49312d}
+.brand-mark{width:46px;height:46px;display:grid;place-items:center;border:1px solid #b88b51;color:#d6b477;font-family:Georgia,serif;font-size:20px}
+.eyebrow,.content-kicker{font-size:10px;letter-spacing:2px;color:#c09a64}
+.topbar h1{font-family:Georgia,serif;font-size:23px;margin:3px 0}
+.hero{padding:55px 7% 35px;background:linear-gradient(120deg,#291817,#171212)}
+.hero h2,.detail-hero h2{font-family:Georgia,serif;font-size:clamp(30px,7vw,48px);font-weight:400;margin:12px 0}
+.hero p,.muted{color:#b9aaa0;line-height:1.7}
+.hero-line{width:70px;height:2px;background:#bd965c;margin-top:25px}
+.search-wrap{padding:22px 5% 8px}
+.search-wrap input{width:100%;box-sizing:border-box;background:#211918;border:1px solid #59413a;color:#f3e7d6;padding:15px;border-radius:4px;font-size:15px}
+.filters{display:flex;gap:8px;padding:8px 5% 22px;flex-wrap:wrap}
+.filter,.detail-tab{background:#241a19;border:1px solid #4a3530;color:#cbb9a9;padding:10px 15px;border-radius:3px}
+.filter.selected,.detail-tab.active{background:#6d3831;border-color:#bd965c;color:#fff0d9}
+.section-heading{display:flex;justify-content:space-between;padding:10px 5%;color:#c09a64;font-size:11px;letter-spacing:1.5px}
+.ruler-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;padding:12px 5% 35px}
+.ruler-card{position:relative;display:flex;gap:15px;align-items:center;background:#211918;border:1px solid #49332e;padding:18px;border-radius:5px;cursor:pointer}
+.ruler-card:active{background:#382321}
+.ruler-initial{flex-shrink:0;width:58px;height:68px;display:grid;place-items:center;background:#392321;border:1px solid #8a6548;color:#d9b77e;font:32px Georgia,serif}
+.ruler-years,.detail-years{color:#c09a64;font-size:12px}
+.ruler-info h3{font:22px Georgia,serif;margin:5px 0}
+.ruler-info p{margin:0 0 8px;color:#b6a59a;font-size:13px}
+.ruler-type{font-size:10px;color:#c09a64;text-transform:uppercase;letter-spacing:1px}
+.card-arrow{margin-left:auto;color:#c09a64}
+.back-button{margin:22px 5%;background:none;border:1px solid #715044;color:#e4c99e;padding:11px 16px}
+.detail-hero{padding:30px 7% 35px;background:linear-gradient(130deg,#301c1b,#171212)}
+.detail-initial{width:68px;height:78px;margin-bottom:20px;font-size:38px}
+.detail-hero p{color:#c2ada0}
+.detail-tabs{display:flex;gap:7px;padding:18px 5%;overflow-x:auto;border-bottom:1px solid #49332e}
+.detail-tab{white-space:nowrap;cursor:pointer}
+.tab-content{max-width:850px;margin:auto;padding:28px 6% 45px;min-height:260px}
+.tab-content h3{font:30px Georgia,serif;margin:8px 0 18px;color:#f0dfc9}
+.long-text{font-size:16px;line-height:1.9;color:#d0c1b4}
+.info-panel{display:flex;justify-content:space-between;gap:15px;padding:16px;margin-top:10px;background:#241b19;border-left:2px solid #b58a54}
+.info-panel span{font-size:10px;letter-spacing:1px;color:#b99462}
+.info-panel strong{font-size:13px;color:#ead7bd;text-align:right}
+.timeline{margin-top:25px;border-left:1px solid #8d6846;padding-left:20px}
+.timeline-item{position:relative;margin:0 0 22px}
+.timeline-item:before{content:"";position:absolute;left:-25px;top:4px;width:9px;height:9px;border-radius:50%;background:#c19a62}
+.timeline-date{font:18px Georgia,serif;color:#d4ad73;margin-bottom:8px}
+.timeline-card{background:#241b19;border:1px solid #49342e;padding:16px;border-radius:4px}
+.timeline-card h4{font:19px Georgia,serif;color:#f0dfc9;margin:0 0 8px}
+.timeline-card p,.topic-card p{font-size:14px;line-height:1.7;color:#c1b0a3;margin:0}
+.people-topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:25px}
+.topic-card{padding:18px;background:#241b19;border:1px solid #49342e}
+.topic-card span,.fact-card span{color:#c09a64;font:20px Georgia,serif}
+.topic-card strong{display:block;font:19px Georgia,serif;margin:10px 0}
+.facts-list{display:grid;gap:12px;margin-top:20px}
+.fact-card{display:flex;gap:17px;align-items:flex-start;padding:18px;background:#241b19;border:1px solid #49342e}
+.fact-card p{margin:0;color:#d2c2b4;line-height:1.7}
+footer{padding:25px 5%;border-top:1px solid #49332e;color:#947d6b;font-size:10px;letter-spacing:1.5px;text-align:center}
+@media(max-width:520px){.hero{padding-top:38px}.ruler-grid{grid-template-columns:1fr}.detail-tabs{padding-left:4%;padding-right:4%}.detail-tab{padding:10px 12px;font-size:12px}.tab-content{padding-left:5%;padding-right:5%}}
+
+/* Хронология общества: царь и народ */
+.people-summary{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0;padding:15px 17px;background:#2a1d1a;border:1px solid #624638;border-left:3px solid #bd965c}
+.people-summary span{font-size:10px;letter-spacing:1.5px;color:#c09a64}
+.people-summary strong{font-size:13px;color:#ead7bd}
+.people-timeline{position:relative;margin:28px 0 10px;padding-left:22px;border-left:1px solid #8d6846}
+.people-event{position:relative;margin:0 0 23px}
+.people-event:before{content:"";position:absolute;left:-27px;top:7px;width:9px;height:9px;border-radius:50%;background:#c19a62;box-shadow:0 0 0 4px #241b19}
+.people-event-date{font:20px Georgia,serif;color:#d5ad72;margin:0 0 9px}
+.people-event-card{position:relative;padding:18px 18px 17px;background:#241b19;border:1px solid #49342e;border-radius:4px}
+.people-event-number{font:12px Georgia,serif;letter-spacing:1px;color:#a9875c;margin-bottom:8px}
+.people-event-card h4{font:20px Georgia,serif;line-height:1.35;color:#f0dfc9;margin:0 0 10px}
+.people-event-card p{font-size:14px;line-height:1.8;color:#cbbbad;margin:0}
+@media(max-width:520px){.people-event-card{padding:15px}.people-event-card h4{font-size:18px}.people-event-card p{font-size:13px}}

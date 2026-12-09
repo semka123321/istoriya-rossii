@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<meta name="theme-color" content="#151214">
+<title>История России</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="crown">♛</span> ЛЕТОПИСЬ</div>
+    <span class="top-caption">ИСТОРИЯ РОССИИ</span>
+  </header>
+
+  <main id="app">
+    <section class="hero">
+      <div class="hero-label">ИСТОРИЯ В ЛИЦАХ И СОБЫТИЯХ</div>
+      <h1>Сквозь века.<br><span>История России.</span></h1>
+      <p>Путь великих правителей, судьбоносных решений и событий, изменивших страну.</p>
+      <div class="hero-line"></div>
+      <div class="hero-bottom">ОТ ДРЕВНЕЙ РУСИ ДО НАШИХ ДНЕЙ</div>
+    </section>
+
+    <section class="search-wrap">
+      <span>⌕</span>
+      <input id="search" placeholder="Найти правителя или событие..." autocomplete="off">
+    </section>
+
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow">ИСТОРИЧЕСКАЯ ГАЛЕРЕЯ</div>
+        <h2>Правители России</h2>
+      </div>
+      <span class="count" id="count"></span>
+    </div>
+
+    <div class="filters" id="filters">
+      <button class="filter active" data-filter="Все">Все</button>
+      <button class="filter" data-filter="Князья">Князья</button>
+      <button class="filter" data-filter="Цари">Цари</button>
+      <button class="filter" data-filter="Императоры">Императоры</button>
+    </div>
+
+    <div class="rulers" id="rulers"></div>
+    <div class="footer">СОХРАНЯЯ ПАМЯТЬ ПОКОЛЕНИЙ <span>✦</span></div>
+  </main>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

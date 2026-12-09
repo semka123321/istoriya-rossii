@@ -1,14 +1,131 @@
 import { rulers } from './data.js';
 
-const root = document.getElementById('app');
+const biographies = {
+ ivan4: [
+  "Иван Васильевич родился 25 августа 1530 года. Он был сыном великого князя Василия III и Елены Глинской.",
+  "После смерти отца в 1533 году Иван стал великим князем Московским. Детство прошло в условиях борьбы боярских группировок за влияние.",
+  "В 1547 году он первым среди московских правителей официально венчался на царство. В первые годы правления проводились реформы управления, суда и армии.",
+  "Позднее его правление сопровождалось Ливонской войной, опричниной и серьёзными внутренними потрясениями.",
+  "Иван IV умер 18 марта 1584 года в Москве. Его наследником стал сын Фёдор Иванович."
+ ],
+ rurik: [
+  "Рюрик — легендарный основатель династии Рюриковичей. Основные сведения о нём содержатся в древнерусских летописных преданиях.",
+  "Согласно «Повести временных лет», в 862 году он был призван княжить вместе со своими братьями.",
+  "С его именем традиционно связывают начало княжеской династии, которая правила на Руси на протяжении нескольких столетий.",
+  "Историки продолжают обсуждать происхождение Рюрика и достоверность отдельных деталей летописного рассказа."
+ ],
+ vladimir: [
+  "Владимир Святославич был сыном князя Святослава Игоревича. В молодости он княжил в Новгороде.",
+  "В 980 году Владимир занял киевский престол и начал укреплять власть над землями Руси.",
+  "Главным событием его правления стало принятие христианства и Крещение Руси в 988 году.",
+  "Владимир развивал международные отношения, укреплял города и поддерживал строительство храмов.",
+  "Он умер в 1015 году и позднее был причислен к лику святых."
+ ],
+ yaroslav: [
+  "Ярослав Владимирович, известный как Мудрый, был сыном Владимира Святославича.",
+  "После длительной борьбы за власть он утвердился в Киеве в 1019 году.",
+  "При Ярославе активно развивались книжность, строительство, законодательство и международные связи.",
+  "С его именем связывают развитие древнейшей части Русской Правды.",
+  "Ярослав умер в 1054 году, оставив после себя сильное государство и сложную систему наследования власти."
+ ],
+ peter1: [
+  "Пётр Алексеевич родился 9 июня 1672 года. Он был сыном царя Алексея Михайловича.",
+  "В детстве Пётр увлекался военным делом, кораблестроением и техническими знаниями.",
+  "Вместе с братом Иваном V он был провозглашён царём в 1682 году, а позднее сосредоточил власть в своих руках.",
+  "Пётр провёл масштабные преобразования армии, флота, государственного управления, образования и промышленности.",
+  "В 1721 году Россия стала империей, а Пётр получил титул императора.",
+  "Умер 28 января 1725 года в Санкт-Петербурге."
+ ],
+ catherine2: [
+  "Екатерина II родилась 2 мая 1729 года в немецком городе Штеттин под именем София Августа Фредерика.",
+  "В 1744 году она приехала в Россию, приняла православие и стала женой наследника престола Петра Фёдоровича.",
+  "В 1762 году в результате дворцового переворота Екатерина стала императрицей.",
+  "Её правление связано с развитием образования, культуры, расширением территории империи и реформами государственного управления.",
+  "Екатерина поддерживала литературу, искусство и переписывалась с европейскими мыслителями.",
+  "Умерла 17 ноября 1796 года."
+ ],
+ alexander2: [
+  "Александр Николаевич родился 29 апреля 1818 года. Его отцом был император Николай I.",
+  "Он получил обширное образование и с юности участвовал в государственных делах.",
+  "В 1855 году стал императором после смерти отца.",
+  "Самое известное преобразование Александра II — отмена крепостного права в 1861 году.",
+  "Также при нём состоялись земская, судебная, городская и военная реформы.",
+  "13 марта 1881 года император погиб в результате покушения в Санкт-Петербурге."
+ ],
+ nicholas2: [
+  "Николай Александрович родился 18 мая 1868 года. Он был старшим сыном Александра III.",
+  "В 1894 году после смерти отца Николай II стал императором Российской империи.",
+  "Его правление пришлось на период индустриализации, политических конфликтов, революций и Первой мировой войны.",
+  "В 1905 году после революционных событий была учреждена Государственная дума.",
+  "В марте 1917 года Николай II отрёкся от престола.",
+  "В июле 1918 года бывший император и его семья были убиты в Екатеринбурге."
+ ]
+};
+
+const facts = {
+ ivan4: [
+  ["Первый царь", "Иван IV стал первым московским правителем, официально принявшим титул царя."],
+  ["Книгопечатание", "При его правлении в Москве начала работать типография Ивана Фёдорова. В 1564 году вышла датированная печатная книга «Апостол»."],
+  ["Покорение Казани", "Взятие Казани в 1552 году стало одним из важнейших военных успехов его правления."],
+  ["Литература", "Иван IV был образованным человеком своего времени и участвовал в богословских спорах и литературной переписке."]
+ ],
+ rurik: [
+  ["Летописное происхождение", "Главный рассказ о Рюрике содержится в «Повести временных лет»."],
+  ["Династия", "Династия Рюриковичей правила различными русскими землями на протяжении многих поколений."],
+  ["Исторические споры", "Точное происхождение Рюрика и его историческая биография остаются предметом дискуссий."]
+ ],
+ vladimir: [
+  ["Крещение Руси", "988 год традиционно считается годом Крещения Руси."],
+  ["Христианское имя", "После принятия христианства Владимир получил имя Василий."],
+  ["Монеты", "При Владимире чеканились первые известные монеты Руси с изображением князя."]
+ ],
+ yaroslav: [
+  ["Библиотека", "С именем Ярослава связывают создание крупного книжного собрания при Софийском соборе в Киеве."],
+  ["Семейные союзы", "Дочери Ярослава стали королевами европейских государств, благодаря чему Русь укрепляла дипломатические связи."],
+  ["Прозвище", "Прозвище Мудрый закрепилось за князем благодаря его репутации покровителя образования и законов."]
+ ],
+ peter1: [
+  ["Рост", "Рост Петра I составлял около 203 сантиметров."],
+  ["Кораблестроение", "Пётр лично изучал корабельное дело и работал на верфях во время Великого посольства."],
+  ["Новая столица", "Санкт-Петербург был основан в 1703 году и впоследствии стал столицей Российской империи."],
+  ["Календарь", "В 1700 году Пётр ввёл новое летосчисление от Рождества Христова и празднование Нового года 1 января."]
+ ],
+ catherine2: [
+  ["Иностранное происхождение", "До приезда в Россию Екатерина носила имя София Августа Фредерика."],
+  ["Писательница", "Императрица сама писала пьесы, сказки, статьи и письма."],
+  ["Эрмитаж", "При Екатерине II началось формирование императорского художественного собрания, ставшего основой коллекции Эрмитажа."],
+  ["Переписка", "Екатерина вела переписку с европейскими философами, в том числе с Вольтером."]
+ ],
+ alexander2: [
+  ["Великая реформа", "Отмена крепостного права в 1861 году затронула миллионы крестьян."],
+  ["Судебные изменения", "Судебная реформа 1864 года ввела суд присяжных и новые принципы судопроизводства."],
+  ["Продажа Аляски", "В 1867 году Российская империя продала Аляску Соединённым Штатам."]
+ ],
+ nicholas2: [
+  ["Семья", "Николай II и Александра Фёдоровна воспитывали пятерых детей."],
+  ["Фотография", "Императорская семья увлекалась фотографией, сохранилось большое количество домашних снимков."],
+  ["Путешествия", "Будущий император совершил большое путешествие по Азии в 1890–1891 годах."],
+  ["Последний император", "Николай II стал последним императором России."]
+ ]
+};
+
 let activeFilter = 'Все';
 let query = '';
+let currentRuler = null;
+let activeTab = 'bio';
 
-function renderHome(){
- const found = rulers.filter(r=>{
+const root = document.getElementById('app');
+
+function escapeHtml(s) {
+ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function renderHome() {
+ const found = rulers.filter(r => {
   const text = (r.name+' '+r.nickname+' '+r.events.map(e=>e.title+' '+e.description).join(' ')).toLowerCase();
   return (activeFilter==='Все'||r.type===activeFilter) && text.includes(query.toLowerCase());
  });
+
  root.innerHTML = `
  <section class="hero">
   <div class="hero-label">ИСТОРИЯ В ЛИЦАХ И СОБЫТИЯХ</div>
@@ -19,56 +136,105 @@ function renderHome(){
  </section>
  <section class="search-wrap"><span>⌕</span><input id="search" placeholder="Найти правителя или событие..." value="${escapeHtml(query)}"></section>
  <div class="section-heading"><div><div class="eyebrow">ИСТОРИЧЕСКАЯ ГАЛЕРЕЯ</div><h2>Правители России</h2></div><span class="count">${found.length} персон</span></div>
- <div class="filters">
- ${['Все','Князья','Цари','Императоры'].map(f=>`<button class="filter ${activeFilter===f?'active':''}" data-filter="${f}">${f}</button>`).join('')}
- </div>
+ <div class="filters">${['Все','Князья','Цари','Императоры'].map(f=>`<button class="filter ${activeFilter===f?'active':''}" data-filter="${f}">${f}</button>`).join('')}</div>
  <div class="rulers">
  ${found.map(r=>`
  <article class="ruler" data-id="${r.id}">
   <div class="portrait"><span class="period">${r.reign}</span><span class="initial">${r.initial}</span></div>
-  <div class="ruler-info"><h3>${r.name}</h3><p>${r.nickname}</p><div class="more">СМОТРЕТЬ СОБЫТИЯ →</div></div>
+  <div class="ruler-info"><h3>${r.name}</h3><p>${r.nickname}</p><div class="more">ОТКРЫТЬ СТРАНИЦУ →</div></div>
  </article>`).join('')}
- ${found.length?'':'<div class="empty">Ничего не найдено. Попробуй другой запрос.</div>'}
+ ${found.length?'':'<div class="empty">Ничего не найдено.</div>'}
  </div>
  <div class="footer">СОХРАНЯЯ ПАМЯТЬ ПОКОЛЕНИЙ <span>✦</span></div>`;
 
- root.querySelector('#search').addEventListener('input',e=>{query=e.target.value;const pos=e.target.selectionStart;renderHome();const input=root.querySelector('#search');input.focus();input.setSelectionRange(pos,pos)});
- root.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{activeFilter=b.dataset.filter;renderHome()}));
+ root.querySelector('#search').addEventListener('input',e=>{
+  query=e.target.value;
+  const pos=e.target.selectionStart;
+  renderHome();
+  const input=root.querySelector('#search');
+  input.focus();
+  input.setSelectionRange(pos,pos);
+ });
+ root.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{
+  activeFilter=b.dataset.filter;
+  renderHome();
+ }));
  root.querySelectorAll('.ruler').forEach(c=>c.addEventListener('click',()=>renderDetail(c.dataset.id)));
 }
 
-function renderDetail(id){
- const r=rulers.find(x=>x.id===id);
- if(!r)return;
- root.innerHTML=`
- <section class="detail">
- <button class="back" id="back">← Назад к правителям</button>
- <div class="detail-hero">
-  <div class="eyebrow">${r.type.toUpperCase()}</div>
-  <div class="initial">${r.initial}</div>
-  <h1>${r.name}</h1>
-  <p>${r.nickname} · ${r.years}</p>
-  <p>Период правления: ${r.reign}</p>
- </div>
- <p class="detail-description">${r.description}</p>
- <div class="eyebrow">ПУТЬ ЧЕРЕЗ ИСТОРИЮ</div>
- <h2 class="timeline-title">Все события</h2>
- <div class="timeline">
- ${r.events.map(e=>`
- <article class="event">
-  <div class="event-date">${e.date}</div>
-  <h3>${e.title}</h3>
-  <p>${e.description}</p>
-  <span class="event-tag">${e.tag}</span>
- </article>`).join('')}
- </div>
- <div class="footer">КОНЕЦ ХРОНОЛОГИИ <span>✦</span></div>
- </section>`;
- document.getElementById('back').addEventListener('click',renderHome);
+function renderDetail(id) {
+ currentRuler = rulers.find(x=>x.id===id);
+ if(!currentRuler)return;
+ activeTab='bio';
+ renderDetailContent();
  window.scrollTo({top:0,behavior:'smooth'});
 }
 
-function escapeHtml(s){
- return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function renderDetailContent() {
+ const r=currentRuler;
+ const bio=biographies[r.id] || [r.description];
+ const factList=facts[r.id] || [];
+ let content='';
+
+ if(activeTab==='bio') {
+  content=`
+   <div class="bio-heading">ЖИЗНЕННЫЙ ПУТЬ</div>
+   ${bio.map((p,i)=>`<p class="bio-paragraph">${p}</p>`).join('')}
+   <div class="bio-summary">
+    <span>ГОДЫ ЖИЗНИ</span><strong>${r.years}</strong>
+    <span>ПЕРИОД ПРАВЛЕНИЯ</span><strong>${r.reign}</strong>
+   </div>`;
+ } else if(activeTab==='events') {
+  content=`
+   <div class="bio-heading">ХРОНОЛОГИЯ ПРАВЛЕНИЯ</div>
+   <div class="timeline">
+   ${r.events.map(e=>`
+    <article class="event">
+     <div class="event-date">${e.date}</div>
+     <h3>${e.title}</h3>
+     <p>${e.description}</p>
+     <span class="event-tag">${e.tag}</span>
+    </article>`).join('')}
+   </div>`;
+ } else {
+  content=`
+   <div class="bio-heading">МАЛОИЗВЕСТНЫЕ ПОДРОБНОСТИ</div>
+   <div class="facts-list">
+   ${factList.map((f,i)=>`
+    <article class="fact-card">
+     <div class="fact-number">${String(i+1).padStart(2,'0')}</div>
+     <div><h3>${f[0]}</h3><p>${f[1]}</p></div>
+    </article>`).join('')}
+   </div>`;
+ }
+
+ root.innerHTML=`
+ <section class="detail">
+  <button class="back" id="back">← Назад к правителям</button>
+  <div class="detail-hero">
+   <div class="eyebrow">${r.type.toUpperCase()}</div>
+   <div class="initial">${r.initial}</div>
+   <h1>${r.name}</h1>
+   <p>${r.nickname} · ${r.years}</p>
+   <p>Период правления: ${r.reign}</p>
+  </div>
+  <div class="detail-tabs">
+   <button class="detail-tab ${activeTab==='bio'?'active':''}" data-tab="bio">Биография</button>
+   <button class="detail-tab ${activeTab==='events'?'active':''}" data-tab="events">События</button>
+   <button class="detail-tab ${activeTab==='facts'?'active':''}" data-tab="facts">Интересные факты</button>
+  </div>
+  <section class="tab-content">${content}</section>
+  <div class="footer">ИСТОРИЯ РОССИИ <span>✦</span></div>
+ </section>`;
+
+ document.getElementById('back').addEventListener('click',()=>{
+  renderHome();
+  window.scrollTo({top:0,behavior:'smooth'});
+ });
+ root.querySelectorAll('.detail-tab').forEach(b=>b.addEventListener('click',()=>{
+  activeTab=b.dataset.tab;
+  renderDetailContent();
+ }));
 }
+
 renderHome();

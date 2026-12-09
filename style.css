@@ -60,3 +60,105 @@ button,input{font:inherit}
 .event-tag{display:inline-block;color:#c7a97d;border:1px solid #5b4636;border-radius:4px;padding:4px 7px;font-size:8px;margin-top:9px}
 .empty{grid-column:1/-1;text-align:center;padding:40px 10px;color:var(--muted);font-size:12px}
 @media(min-width:550px){.rulers{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding-top:70px}}
+
+/* Вкладки исторической энциклопедии */
+.detail-tabs{
+ display:grid;
+ grid-template-columns:1fr 1fr 1.25fr;
+ gap:5px;
+ margin:22px 0 25px;
+ padding:5px;
+ border:1px solid #493832;
+ background:#201a1c;
+ border-radius:12px;
+}
+.detail-tab{
+ border:0;
+ border-radius:8px;
+ background:transparent;
+ color:#a99a90;
+ padding:12px 5px;
+ font-size:10px;
+ font-weight:700;
+ cursor:pointer;
+}
+.detail-tab.active{
+ color:#fff0d4;
+ background:linear-gradient(135deg,#805c39,#59402f);
+ box-shadow:0 3px 12px #0004;
+}
+.tab-content{min-height:240px;animation:tabAppear .25s ease}
+@keyframes tabAppear{
+ from{opacity:0;transform:translateY(7px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.bio-heading{
+ font-size:9px;
+ letter-spacing:2px;
+ font-weight:800;
+ color:#d4ad70;
+ margin:8px 0 20px;
+}
+.bio-paragraph{
+ color:#c6b8ae;
+ font-size:12px;
+ line-height:2;
+ margin:0 0 17px;
+}
+.bio-summary{
+ margin-top:25px;
+ border:1px solid #4d3b32;
+ border-radius:12px;
+ background:#211b1d;
+ padding:18px;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+.bio-summary span{
+ color:#a28c79;
+ font-size:8px;
+ letter-spacing:1px;
+}
+.bio-summary strong{
+ color:#e8c895;
+ font-family:'Cormorant Garamond',serif;
+ font-size:20px;
+}
+.facts-list{display:grid;gap:12px}
+.fact-card{
+ display:flex;
+ gap:15px;
+ align-items:flex-start;
+ padding:17px;
+ border-radius:12px;
+ border:1px solid #493832;
+ background:linear-gradient(135deg,#2c2223,#201a1c);
+}
+.fact-number{
+ flex:0 0 35px;
+ width:35px;
+ height:35px;
+ display:grid;
+ place-items:center;
+ border-radius:9px;
+ background:#493528;
+ color:#e7c28b;
+ font-family:'Cormorant Garamond',serif;
+ font-size:18px;
+}
+.fact-card h3{
+ font-family:'Cormorant Garamond',serif;
+ color:#efd7b1;
+ font-size:21px;
+ margin:0 0 7px;
+}
+.fact-card p{
+ color:#b8aaa0;
+ font-size:11px;
+ line-height:1.8;
+ margin:0;
+}
+@media(max-width:360px){
+ .detail-tab{font-size:9px;padding:11px 2px}
+}
